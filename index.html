@@ -1,309 +1,454 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hello, World! — Terminal Edition</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            height: 100vh;
-            background-color: #050505;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-family: 'Courier New', Courier, monospace;
-            overflow: hidden;
-            padding: 15px;
-        }
-
-        #matrix-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
-            opacity: 0.35;
-        }
-
-        .terminal {
-            position: relative;
-            z-index: 1;
-            width: 100%;
-            max-width: 620px;
-            background: rgba(15, 18, 22, 0.92);
-            border: 1px solid #00ff41;
-            border-radius: 10px;
-            box-shadow: 0 0 30px rgba(0, 255, 65, 0.25);
-            overflow: hidden;
-        }
-
-        .terminal-header {
-            background: #1a1f26;
-            padding: 10px 15px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            border-bottom: 1px solid #2c3540;
-        }
-
-        .dot {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-        }
-        .red { background: #ff5f56; }
-        .yellow { background: #ffbd2e; }
-        .green { background: #27c93f; }
-
-        .terminal-title {
-            margin-left: auto;
-            margin-right: auto;
-            color: #8b949e;
-            font-size: 13px;
-        }
-
-        .terminal-body {
-            padding: 25px;
-            color: #00ff41;
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-        }
-
-        .command-line {
-            font-size: 14px;
-            color: #8b949e;
-        }
-
-        .command-line span {
-            color: #00ff41;
-        }
-
-        .output-box {
-            min-height: 60px;
-            display: flex;
-            align-items: center;
-        }
-
-        h1 {
-            font-size: clamp(26px, 6vw, 42px);
-            letter-spacing: 2px;
-            text-shadow: 0 0 10px rgba(0, 255, 65, 0.7);
-        }
-
-        .cursor {
-            display: inline-block;
-            width: 12px;
-            height: 34px;
-            background-color: #00ff41;
-            margin-left: 6px;
-            animation: blink 0.8s infinite;
-        }
-
-        @keyframes blink {
-            0%, 49% { opacity: 1; }
-            50%, 100% { opacity: 0; }
-        }
-
-        .controls {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 10px;
-        }
-
-        button {
-            background: transparent;
-            color: #00ff41;
-            border: 1px solid #00ff41;
-            padding: 8px 14px;
-            font-family: inherit;
-            font-size: 13px;
-            border-radius: 5px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        button:hover {
-            background: #00ff41;
-            color: #050505;
-            box-shadow: 0 0 12px rgba(0, 255, 65, 0.6);
-        }
-
-        button:active {
-            transform: scale(0.96);
-        }
-
-        .status {
-            font-size: 12px;
-            color: #6e7681;
-            border-top: 1px dashed #2c3540;
-            padding-top: 12px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hello, World! — BMW M5 2027 Finale</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{height:100vh;background:#03060f;overflow:hidden;font-family:'Courier New',monospace;user-select:none}
+#cv{position:fixed;top:0;left:0;width:100%;height:100%;z-index:1}
+.garland{position:fixed;top:0;left:0;width:100%;display:flex;justify-content:space-around;padding:5px;z-index:5;pointer-events:none}
+.bulb{width:11px;height:16px;border-radius:50%;animation:glow 1s infinite alternate}
+.bulb:nth-child(4n+1){background:#ff2a55;box-shadow:0 4px 16px #ff2a55}
+.bulb:nth-child(4n+2){background:#00ff88;box-shadow:0 4px 16px #00ff88;animation-delay:.25s}
+.bulb:nth-child(4n+3){background:#ffd700;box-shadow:0 4px 16px #ffd700;animation-delay:.5s}
+.bulb:nth-child(4n+4){background:#00e5ff;box-shadow:0 4px 16px #00e5ff;animation-delay:.75s}
+@keyframes glow{0%{opacity:.35;transform:scale(.85)}100%{opacity:1;transform:scale(1.15)}}
+.top-ui{position:fixed;top:24px;left:50%;transform:translateX(-50%);z-index:4;text-align:center;width:100%;pointer-events:none}
+h1{font-size:clamp(26px,5.5vw,58px);color:#fff;letter-spacing:3px;text-shadow:0 3px 0 #003545,0 0 20px #00e5ff,0 0 40px #000;display:inline-block}
+.cur{display:inline-block;width:11px;height:clamp(24px,4.8vw,46px);background:#00e5ff;margin-left:6px;vertical-align:middle;animation:blink .8s infinite}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+.stats{display:inline-block;margin-top:6px;padding:4px 14px;border-radius:20px;background:rgba(4,8,18,0.28);border:1px solid rgba(255,215,0,0.3);font-size:13.5px;font-weight:bold;color:#ffd700;text-shadow:0 1px 4px #000,0 0 8px #000}
+.hud{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:5;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;background:rgba(8,14,26,.82);backdrop-filter:blur(8px);padding:7px 12px;border-radius:24px;border:1px solid rgba(0,229,255,.4);width:max-content;max-width:96vw}
+button{background:rgba(0,229,255,.14);color:#00e5ff;border:1px solid #00e5ff;padding:6px 11px;font-family:inherit;font-size:12px;font-weight:bold;border-radius:16px;cursor:pointer;transition:.15s}
+button:hover{background:#00e5ff;color:#03060f;box-shadow:0 0 12px #00e5ff}
+button:active{transform:scale(.93)}
+#dbtn{border-color:#00ff88;color:#00ff88;background:rgba(0,255,136,.14)}
+#dbtn:hover{background:#00ff88;color:#03060f}
+#mbtn{border-color:#ffd700;color:#ffd700;background:rgba(255,215,0,.14)}
+#mbtn:hover,#mbtn.on{background:#ffd700;color:#03060f}
+#fbtn{border-color:#ff2a55;color:#ff2a55;background:rgba(255,42,85,.14)}
+#fbtn:hover{background:#ff2a55;color:#fff}
+</style>
 </head>
 <body>
+<div class="garland" id="garland"></div>
+<canvas id="cv"></canvas>
+<div class="top-ui">
+  <div><h1 id="txt">Hello, World!</h1><span class="cur" id="cur"></span></div>
+  <div><div class="stats" id="score">❤️❤️❤️ | Ур. 1/3 | Счёт: 0 | 45 км/ч</div></div>
+</div>
+<div class="hud">
+  <button id="leftBtn">⬅️</button>
+  <button id="rightBtn">➡️</button>
+  <button id="dbtn">🏎️ Занос (+100)</button>
+  <button id="mbtn">🎵 Музыка (1/3)</button>
+  <button id="fbtn">🎆 Салют</button>
+  <button id="lbtn">🌐 Язык</button>
+  <button id="tbtn">🎨 Тема</button>
+</div>
+<script>
+const g=document.getElementById('garland');
+for(let i=0;i<Math.floor(innerWidth/42);i++){let b=document.createElement('div');b.className='bulb';g.appendChild(b)}
+const ph=["Hello, World! 🎄","Happy New Year! 🥂","С Новым Годом! ❄️","Привет, Мир! 🚀","01001000 01101001! 🎅"];
+let pi=0,tm;const tx=document.getElementById('txt');
+function type(s){clearTimeout(tm);tx.textContent="";let i=0,a=Array.from(s);(function step(){if(i<a.length){tx.textContent+=a[i++];tm=setTimeout(step,70)}})()}
+type(ph[0]);
+document.getElementById('lbtn').onclick=()=>{pi=(pi+1)%ph.length;type(ph[pi])};
 
-    <canvas id="matrix-bg"></canvas>
+const th=["#00e5ff","#00ff88","#ff2a55","#ffd700"];
+let ti=0,neonCol="#00e5ff";
+document.getElementById('tbtn').onclick=()=>{
+ti=(ti+1)%th.length;neonCol=th[ti];
+tx.style.textShadow=`0 3px 0 #000, 0 0 22px ${neonCol}, 0 0 40px #000`;
+document.getElementById('cur').style.background=neonCol;
+document.querySelectorAll('button:not(#mbtn):not(#dbtn):not(#fbtn)').forEach(b=>{b.style.color=neonCol;b.style.borderColor=neonCol});
+};
 
-    <div class="terminal">
-        <div class="terminal-header">
-            <div class="dot red"></div>
-            <div class="dot yellow"></div>
-            <div class="dot green"></div>
-            <div class="terminal-title">bash — hello_world.sh</div>
-        </div>
+let ctxA=null,play=false,mt=null,ni=0,songIdx=0;
+const songs=[
+{name:"Jingle Bells",notes:[[659,220],[659,220],[659,440],[659,220],[659,220],[659,440],[659,220],[784,220],[523,300],[587,140],[659,700],[698,220],[698,220],[698,300],[698,140],[698,220],[659,220],[659,220],[659,220],[659,220],[587,220],[587,220],[659,220],[587,440],[784,440]]},
+{name:"Ёлочка",notes:[[523,300],[880,300],[880,300],[784,300],[880,300],[698,300],[523,300],[523,300],[523,300],[880,300],[880,300],[987,300],[784,300],[1046,600],[1046,300],[587,300],[587,300],[987,300],[987,300],[880,300],[784,300],[698,300],[523,300],[880,300],[880,300],[784,300],[880,300],[698,600]]},
+{name:"Merry Christmas",notes:[[523,250],[698,250],[698,140],[784,140],[698,140],[659,140],[587,250],[587,250],[587,250],[784,250],[784,140],[880,140],[784,140],[698,140],[659,250],[523,250],[523,250],[880,250],[880,140],[987,140],[880,140],[784,140],[698,250],[587,250],[523,140],[523,140],[587,250],[784,250],[659,250],[698,550]]}
+];
+const mb=document.getElementById('mbtn');
+function initAudio(){if(!ctxA)ctxA=new(window.AudioContext||window.webkitAudioContext)();if(ctxA.state==='suspended')ctxA.resume()}
+function nextN(){if(!play)return;let s=songs[songIdx],[f,d]=s.notes[ni],o=ctxA.createOscillator(),gn=ctxA.createGain();o.type='triangle';o.frequency.setValueAtTime(f,ctxA.currentTime);gn.gain.setValueAtTime(.13,ctxA.currentTime);gn.gain.exponentialRampToValueAtTime(.0001,ctxA.currentTime+d/1000);o.connect(gn);gn.connect(ctxA.destination);o.start();o.stop(ctxA.currentTime+d/1000);ni=(ni+1)%s.notes.length;mt=setTimeout(nextN,d+35)}
+mb.onclick=()=>{initAudio();if(!play){play=true;ni=0;mb.textContent="⏭ Трек ("+(songIdx+1)+"/3)";mb.classList.add('on');nextN()}else{clearTimeout(mt);songIdx=(songIdx+1)%songs.length;if(songIdx===0){play=false;mb.textContent="🎵 Музыка (1/3)";mb.classList.remove('on')}else{ni=0;mb.textContent="⏭ Трек ("+(songIdx+1)+"/3)";nextN()}}};
 
-        <div class="terminal-body">
-            <div class="command-line">user@web-design:~$ <span>./run_hello.sh</span></div>
+function playM5Sound(boost=false){
+try{initAudio();const now=ctxA.currentTime,dur=boost?3.2:2.2;
+const eng=ctxA.createOscillator(),eg=ctxA.createGain();eng.type='sawtooth';
+eng.frequency.setValueAtTime(60,now);eng.frequency.exponentialRampToValueAtTime(boost?360:220,now+dur*0.7);eng.frequency.exponentialRampToValueAtTime(boost?450:80,now+dur);
+eg.gain.setValueAtTime(.09,now);eg.gain.exponentialRampToValueAtTime(.001,now+dur);
+eng.connect(eg);eg.connect(ctxA.destination);eng.start(now);eng.stop(now+dur);
+if(!boost){
+const buf=ctxA.createBuffer(1,ctxA.sampleRate*dur,ctxA.sampleRate),dt=buf.getChannelData(0);
+for(let i=0;i<dt.length;i++)dt[i]=Math.random()*2-1;
+const ns=ctxA.createBufferSource();ns.buffer=buf;
+const flt=ctxA.createBiquadFilter();flt.type='bandpass';flt.frequency.setValueAtTime(1150,now);flt.frequency.linearRampToValueAtTime(1750,now+1.1);flt.Q.value=13;
+const ng=ctxA.createGain();ng.gain.setValueAtTime(.01,now);ng.gain.linearRampToValueAtTime(.15,now+.25);ng.gain.exponentialRampToValueAtTime(.001,now+dur);
+ns.connect(flt);flt.connect(ng);ng.connect(ctxA.destination);ns.start(now);ns.stop(now+dur);
+}}catch(e){}
+}
+function playFx(f1,f2,dur,tp='sawtooth'){
+try{initAudio();const now=ctxA.currentTime,o=ctxA.createOscillator(),gn=ctxA.createGain();o.type=tp;o.frequency.setValueAtTime(f1,now);o.frequency.exponentialRampToValueAtTime(f2,now+dur);gn.gain.setValueAtTime(.15,now);gn.gain.exponentialRampToValueAtTime(.001,now+dur);o.connect(gn);gn.connect(ctxA.destination);o.start(now);o.stop(now+dur)}catch(e){}
+}
+function drawTree(cx,x,y,sc){
+cx.save();cx.translate(x,y);cx.scale(sc,sc);
+cx.fillStyle="rgba(0,0,0,0.4)";cx.beginPath();cx.ellipse(0,2,32,8,0,0,6.28);cx.fill();
+cx.fillStyle="#4a2e16";cx.fillRect(-6,-18,12,18);
+const tiers=[[-38,-16,38,-16,0,-58,"#0a3829"],[-31,-42,31,-42,0,-82,"#0e4d38"],[-22,-66,22,-66,0,-104,"#14664b"]];
+tiers.forEach(([x1,y1,x2,y2,x3,y3,col])=>{
+cx.fillStyle=col;cx.beginPath();cx.moveTo(x1,y1);cx.lineTo(x2,y2);cx.lineTo(x3,y3);cx.fill();
+cx.fillStyle="#e6f2ff";cx.beginPath();cx.moveTo(x3,y3);cx.lineTo(x3-10,y3+14);cx.lineTo(x3,y3+10);cx.lineTo(x3+10,y3+14);cx.fill();
+});
+const bulbs=[[-14,-26,"#ff2a55"],[15,-30,"#ffd700"],[-10,-52,"#00e5ff"],[11,-56,"#ff2a55"],[0,-76,"#ffd700"]];
+bulbs.forEach(([bx,by,bc])=>{cx.fillStyle=bc;cx.beginPath();cx.arc(bx,by,3.2,0,6.28);cx.fill()});
+cx.restore();
+}
 
-            <div class="output-box">
-                <h1 id="typed-text"></h1><span class="cursor" id="cursor"></span>
-            </div>
+function drawOncomingCar(cx,x,y,sc){
+cx.save();cx.translate(x,y);cx.scale(sc,sc);
+cx.fillStyle="rgba(0,0,0,0.55)";cx.beginPath();cx.ellipse(0,8,56,14,0,0,6.28);cx.fill();
+cx.fillStyle="#111";cx.fillRect(-52,-12,14,22);cx.fillRect(38,-12,14,22);
+cx.fillStyle="#8a1126";cx.beginPath();cx.roundRect(-48,-36,96,36,9);cx.fill();
+cx.fillStyle="#162238";cx.beginPath();cx.moveTo(-36,-36);cx.lineTo(-26,-56);cx.lineTo(26,-56);cx.lineTo(36,-36);cx.fill();
+cx.fillStyle="#05070c";cx.fillRect(-16,-24,13,12);cx.fillRect(3,-24,13,12);
+cx.shadowBlur=22;cx.shadowColor="#fff";cx.fillStyle="#fffbe0";
+cx.fillRect(-42,-22,15,8);cx.fillRect(27,-22,15,8);
+cx.fillStyle="rgba(255,250,200,0.22)";cx.beginPath();cx.moveTo(-35,-16);cx.lineTo(-75,45);cx.lineTo(-10,45);cx.fill();
+cx.beginPath();cx.moveTo(35,-16);cx.lineTo(10,45);cx.lineTo(75,45);cx.fill();
+cx.restore();
+}
 
-            <div class="controls">
-                <button id="btn-lang">Сменить язык</button>
-                <button id="btn-theme">Сменить цвет</button>
-                <button id="btn-retype">Перепечатать</button>
-            </div>
+function drawBoss(cx,x,y,sc,hp,maxHp,lvl){
+const bCols=["#ff2a55","#b829ff","#ff9100"],col=bCols[lvl-1]||"#ff2a55";
+cx.save();cx.translate(x,y);cx.scale(sc,sc);
+cx.shadowBlur=30;cx.shadowColor=col;
+cx.fillStyle="#1a0b16";cx.beginPath();cx.moveTo(-95,-10);cx.lineTo(-75,-68);cx.lineTo(75,-68);cx.lineTo(95,-10);cx.lineTo(85,15);cx.lineTo(-85,15);cx.fill();
+cx.strokeStyle=col;cx.lineWidth=3.5;cx.stroke();
+cx.fillStyle=col;cx.fillRect(-65,-42,130,10);
+[-58,58].forEach(gx=>{cx.fillStyle="#ffd700";cx.beginPath();cx.arc(gx,-14,11,0,6.28);cx.fill();cx.fillStyle="#000";cx.beginPath();cx.arc(gx,-14,5,0,6.28);cx.fill()});
+cx.shadowBlur=0;cx.fillStyle="#222";cx.fillRect(-60,-86,120,9);
+cx.fillStyle=col;cx.fillRect(-60,-86,120*(hp/maxHp),9);
+cx.fillStyle="#fff";cx.font="bold 12px monospace";cx.textAlign="center";cx.fillText(`БОСС УР.${lvl}`,0,-92);
+cx.restore();
+}
 
-            <div class="status" id="status-bar">Статус: система готова к работе [HTML + CSS + JS]</div>
-        </div>
-    </div>
+function draw3DBMW(cx,x,y,ang,sc,neonCol){
+cx.save();cx.translate(x,y);cx.scale(sc,sc);
+let sideShift=Math.sin(ang)*58;
+cx.fillStyle="rgba(0,0,0,0.65)";cx.beginPath();cx.ellipse(sideShift*0.4,52,135,28,ang*0.25,0,6.28);cx.fill();
+cx.shadowBlur=32;cx.shadowColor=neonCol;
+cx.fillStyle=neonCol;cx.globalAlpha=0.35;cx.beginPath();cx.ellipse(sideShift*0.4,48,125,22,ang*0.25,0,6.28);cx.fill();cx.globalAlpha=1;
+cx.shadowBlur=0;cx.fillStyle="#090b10";
+cx.fillRect(-115-sideShift*0.4,15,26,44);cx.fillRect(89-sideShift*0.4,15,26,44);
+cx.fillRect(-110+sideShift*0.2,18,28,48);cx.fillRect(82+sideShift*0.2,18,28,48);
+if(Math.abs(sideShift)>4){
+cx.fillStyle="#071d42";cx.beginPath();
+cx.moveTo(sideShift>0?105:-105,-10);cx.lineTo(sideShift>0?105+sideShift:-105+sideShift,-22);
+cx.lineTo(sideShift>0?105+sideShift:-105+sideShift,32);cx.lineTo(sideShift>0?105:-105,36);cx.fill();
+}
+let grad=cx.createLinearGradient(0,-45,0,38);grad.addColorStop(0,"#144694");grad.addColorStop(1,"#081c3d");
+cx.fillStyle=grad;cx.beginPath();cx.roundRect(-108,-16,216,54,14);cx.fill();
+cx.fillStyle="#0b111e";cx.beginPath();cx.moveTo(-84,-16);cx.lineTo(-64,-52);cx.lineTo(64,-52);cx.lineTo(84,-16);cx.fill();
+cx.fillStyle="#1e2430";cx.fillRect(-60,-54,120,4);
+cx.fillStyle="#080a0f";cx.fillRect(-104,-21,208,6);
+cx.fillStyle="#090b10";cx.fillRect(-92,24,184,15);
+cx.fillStyle="#3a4252";[-74,-54,54,74].forEach(ex=>{cx.beginPath();cx.arc(ex,32,7.5,0,6.28);cx.fill();cx.fillStyle="#000";cx.beginPath();cx.arc(ex,32,5,0,6.28);cx.fill();cx.fillStyle="#3a4252"});
+cx.shadowBlur=18;cx.shadowColor="#ff1133";cx.fillStyle="#ff1a3c";
+cx.fillRect(-98,-6,46,9);cx.fillRect(-98,-12,10,15);
+cx.fillRect(52,-6,46,9);cx.fillRect(88,-12,10,15);
+cx.shadowBlur=12;cx.shadowColor="#ffd700";cx.fillStyle="#050a18";cx.fillRect(-52,4,104,20);
+cx.strokeStyle="#ffd700";cx.lineWidth=1.5;cx.strokeRect(-52,4,104,20);
+cx.fillStyle="#ffd700";cx.font="bold 10.5px 'Courier New',monospace";cx.textAlign="center";cx.fillText("HAPPY NEW YEAR",0,17);
+cx.restore();
+}
 
-    <script>
-        const phrases = [
-            "Hello, World!",
-            "Привет, Мир!",
-            "Hola, Mundo!",
-            "Bonjour, le Monde!",
-            "01001000 01101001!"
-        ];
-        let currentPhraseIdx = 0;
-        let charIdx = 0;
-        let typingTimer;
+function drawSideBMWM5(cx,x,y,wheelRot,boost){
+cx.save();cx.translate(x,y);
+// Тень и неон под днищем
+cx.fillStyle="rgba(0,0,0,0.65)";cx.beginPath();cx.ellipse(0,32,165,16,0,0,6.28);cx.fill();
+cx.shadowBlur=28;cx.shadowColor="#00e5ff";cx.fillStyle="#00e5ff";cx.fillRect(-135,24,270,5);cx.shadowBlur=0;
+// Огонь из выхлопа при разгоне в 2027
+if(boost){
+cx.shadowBlur=25;cx.shadowColor="#00e5ff";cx.fillStyle="#00f3ff";
+cx.beginPath();cx.moveTo(-155,14);cx.lineTo(-240-Math.random()*50,20);cx.lineTo(-155,26);cx.fill();
+cx.fillStyle="#fff";cx.beginPath();cx.moveTo(-155,17);cx.lineTo(-200-Math.random()*30,20);cx.lineTo(-155,23);cx.fill();cx.shadowBlur=0;
+}
+// Кузов M5 сбоку (Marina Bay Blue)
+let grad=cx.createLinearGradient(0,-45,0,25);grad.addColorStop(0,"#1854b5");grad.addColorStop(1,"#081b3b");
+cx.fillStyle=grad;cx.beginPath();
+cx.moveTo(-155,22);cx.lineTo(-150,-12);cx.lineTo(-95,-16);cx.lineTo(-45,-48);cx.lineTo(50,-48);cx.lineTo(105,-14);cx.lineTo(155,-4);cx.lineTo(160,22);cx.closePath();cx.fill();
+// Карбоновый спойлер и стекла
+cx.fillStyle="#0a0e17";cx.fillRect(-160,-20,16,6);
+cx.beginPath();cx.moveTo(-82,-16);cx.lineTo(-42,-43);cx.lineTo(44,-43);cx.lineTo(90,-16);cx.closePath();cx.fill();
+cx.fillStyle="#1854b5";cx.fillRect(-2,-44,6,28);
+// Золотая надпись HAPPY NEW YEAR на борту
+cx.shadowBlur=10;cx.shadowColor="#ffd700";cx.fillStyle="#ffd700";cx.font="bold 13px 'Courier New',monospace";cx.textAlign="center";cx.fillText("HAPPY NEW YEAR",0,6);cx.shadowBlur=0;
+// Передняя фара (ангельские глазки) и луч света
+cx.shadowBlur=20;cx.shadowColor="#fff";cx.fillStyle="#e0f7ff";cx.fillRect(142,-6,15,8);
+cx.fillStyle="rgba(220,248,255,0.22)";cx.beginPath();cx.moveTo(157,-4);cx.lineTo(360,-35);cx.lineTo(360,32);cx.lineTo(157,4);cx.fill();
+// Задний LED фонарь
+cx.shadowColor="#ff1133";cx.fillStyle="#ff1a3c";cx.fillRect(-154,-8,14,8);cx.shadowBlur=0;
+// Диски M Competition с вращением спиц
+[-102,102].forEach(wx=>{
+cx.save();cx.translate(wx,22);
+cx.fillStyle="#0a0c10";cx.beginPath();cx.arc(0,0,26,0,6.28);cx.fill();
+cx.strokeStyle="#222";cx.lineWidth=3;cx.stroke();
+cx.rotate(wheelRot);
+cx.strokeStyle="#cfd8e3";cx.lineWidth=2.5;
+for(let s=0;s<5;s++){cx.rotate(6.28/5);cx.beginPath();cx.moveTo(0,0);cx.lineTo(0,19);cx.stroke()}
+cx.fillStyle="#ffd700";cx.beginPath();cx.arc(5,4,5,0,6.28);cx.fill();
+cx.restore();
+});
+cx.restore();
+}
+const cv=document.getElementById('cv'),cx=cv.getContext('2d'),scEl=document.getElementById('score');
+let fl=[],sparks=[],smoke=[],skids=[],obs=[],bullets=[],roadZ=0,score=0,lives=3,hitFlash=0;
+let speedMult=1.0,carLane=0,carAng=0,camShift=0,autoDrift=false,driftT=0,obsTimer=0,gameOver=false;
+let level=1,boss={active:false,lane:0,dir:1,shootT:0,hp:8,maxHp:8};
+let outro={active:false,t:0,carX:0,wheelRot:0,soundPlayed:false,bgScroll:0};
+const keys={left:false,right:false};
 
-        const textEl = document.getElementById('typed-text');
-        const statusEl = document.getElementById('status-bar');
+function updateHUD(msg){
+if(outro.active){scEl.textContent="🏆 ВСЕ 3 БОССА ПОВЕРЖЕНЫ! С НОВЫМ 2027 ГОДОМ! 🥂";return}
+if(gameOver){scEl.textContent=`🖤🖤🖤 | ИГРА ОКОНЧЕНА | Итоговый счёт: ${score}`;return}
+let hearts="❤️".repeat(Math.max(0,lives))+"🖤".repeat(Math.max(0,3-lives));
+let kmh=Math.round(45+speedMult*60);
+scEl.textContent=msg?`${hearts} | ${msg}`:`${hearts} | Ур.${level}/3 | Счёт: ${score} | ${kmh} км/ч${boss.active?` | 👹 БОСС УР.${level}!`:''}`;
+}
+function rsz(){cv.width=innerWidth;cv.height=innerHeight;fl=Array.from({length:120},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*2.5+1.2,s:Math.random()*1.8+0.8,d:Math.random()-.5}))}
+rsz();onresize=rsz;
 
-        function typeText(text) {
-            clearTimeout(typingTimer);
-            textEl.textContent = "";
-            charIdx = 0;
+window.addEventListener('keydown',e=>{
+if(gameOver||outro.active){if(e.code==='Space'||e.code==='Enter')resetGame();return}
+if(e.code==='ArrowLeft'||e.code==='KeyA'){keys.left=true;autoDrift=false}
+if(e.code==='ArrowRight'||e.code==='KeyD'){keys.right=true;autoDrift=false}
+if(e.code==='Space')startComboDrift();
+});
+window.addEventListener('keyup',e=>{
+if(e.code==='ArrowLeft'||e.code==='KeyA')keys.left=false;
+if(e.code==='ArrowRight'||e.code==='KeyD')keys.right=false;
+});
+const lB=document.getElementById('leftBtn'),rB=document.getElementById('rightBtn');
+lB.onpointerdown=()=>{if(!gameOver&&!outro.active){keys.left=true;autoDrift=false}};lB.onpointerup=lB.onpointerleave=()=>keys.left=false;
+rB.onpointerdown=()=>{if(!gameOver&&!outro.active){keys.right=true;autoDrift=false}};rB.onpointerup=rB.onpointerleave=()=>keys.right=false;
 
-            function step() {
-                if (charIdx < text.length) {
-                    textEl.textContent += text.charAt(charIdx);
-                    playClickSound();
-                    charIdx++;
-                    typingTimer = setTimeout(step, 90);
-                }
-            }
-            step();
-        }
+function boom(){
+const cols=["#ff2a55","#00ff88","#ffd700","#00e5ff","#ff66ff","#fff"];
+for(let k=0;k<3;k++){
+let bx=innerWidth*(0.2+Math.random()*0.6),by=innerHeight*(0.15+Math.random()*0.25),c=cols[Math.floor(Math.random()*cols.length)];
+for(let i=0;i<50;i++){let a=Math.random()*6.28,sp=Math.random()*6+1.5;sparks.push({x:bx,y:by,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,a:1,c})}
+}
+}
+document.getElementById('fbtn').onclick=boom;
+cv.onclick=e=>{
+if(gameOver||(outro.active&&outro.t>2.5)){resetGame();return}
+for(let i=0;i<40;i++){let a=Math.random()*6.28,sp=Math.random()*6+1.5;sparks.push({x:e.clientX,y:e.clientY,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,a:1,c:"#ffd700"})}
+};
 
-        typeText(phrases[0]);
+function startComboDrift(){
+if(autoDrift||outro.active||gameOver)return;
+autoDrift=true;driftT=0;playM5Sound();score+=100;updateHUD();
+}
+const dBtn=document.getElementById('dbtn');
+dBtn.onclick=startComboDrift;
 
-        document.getElementById('btn-lang').addEventListener('click', () => {
-            currentPhraseIdx = (currentPhraseIdx + 1) % phrases.length;
-            typeText(phrases[currentPhraseIdx]);
-            statusEl.textContent = "Выбран вариант #" + (currentPhraseIdx + 1) + ": " + phrases[currentPhraseIdx];
-        });
+function resetGame(){
+score=0;lives=3;level=1;speedMult=1.0;obs=[];bullets=[];smoke=[];skids=[];
+carLane=0;carAng=0;camShift=0;autoDrift=false;driftT=0;obsTimer=0;gameOver=false;hitFlash=0;
+keys.left=false;keys.right=false;
+boss={active:false,lane:0,dir:1,shootT:0,hp:8,maxHp:8};
+outro={active:false,t:0,carX:0,wheelRot:0,soundPlayed:false,bgScroll:0};
+dBtn.textContent="🏎️ Занос (+100)";dBtn.onclick=startComboDrift;
+type("Hello, World! 🎄");updateHUD();
+}
 
-        document.getElementById('btn-retype').addEventListener('click', () => {
-            typeText(phrases[currentPhraseIdx]);
-            statusEl.textContent = "Повторный запуск скрипта...";
-        });
+function takeDamage(x,y){
+if(gameOver)return;
+lives--;hitFlash=12;playFx(150,35,0.35);
+for(let k=0;k<28;k++){let a=Math.random()*6.28,sp=Math.random()*7+2;sparks.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,a:1,c:"#ff2a55"})}
+if(lives<=0){
+lives=0;gameOver=true;autoDrift=false;carAng=0;keys.left=false;keys.right=false;
+dBtn.textContent="🔄 Начать заново";dBtn.onclick=resetGame;
+updateHUD();
+}else updateHUD(`УДАР! Осталось жизней: ${lives}`);
+}
 
-        const themes = [
-            { main: "#00ff41", shadow: "rgba(0, 255, 65, 0.35)" },
-            { main: "#00e5ff", shadow: "rgba(0, 229, 255, 0.35)" },
-            { main: "#ffb300", shadow: "rgba(255, 179, 0, 0.35)" },
-            { main: "#ff2a85", shadow: "rgba(255, 42, 133, 0.35)" }
-        ];
-        let themeIdx = 0;
+function healBonus(x,y){
+if(gameOver)return;
+if(lives<3)lives++;score+=50;playFx(520,980,0.22,'sine');
+for(let k=0;k<22;k++){let a=Math.random()*6.28,sp=Math.random()*5+1.5;sparks.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,a:1,c:"#00ff88"})}
+updateHUD(`ПОДАРОК! +1 ❤️ и +50 очков!`);
+}
+(function loop(){
+if(outro.active){
+outro.t+=0.016;let isBoosting=outro.t>3.2;
+outro.bgScroll+=(isBoosting?22:9);outro.wheelRot+=(isBoosting?0.42:0.18);
+if(isBoosting){if(!outro.soundPlayed){outro.soundPlayed=true;playM5Sound(true);boom()}outro.carX+=(outro.t-3.2)*18}
+cx.fillStyle="#040814";cx.fillRect(0,0,cv.width,cv.height);
+let roadY=cv.height*0.76;
+cx.fillStyle="#cddbef";cx.fillRect(0,roadY-20,cv.width,25);
+cx.fillStyle="#111726";cx.fillRect(0,roadY,cv.width,cv.height-roadY);
+cx.strokeStyle=neonCol;cx.lineWidth=3;cx.beginPath();cx.moveTo(0,roadY);cx.lineTo(cv.width,roadY);cx.stroke();
+for(let x=-(outro.bgScroll%140);x<cv.width+140;x+=140){cx.fillStyle=neonCol;cx.fillRect(x,roadY+35,65,6);drawTree(cx,x+40,roadY-16,0.85)}
+let px=cv.width*0.86,py=roadY-38;
+cx.save();cx.shadowBlur=35;cx.shadowColor="#ffd700";cx.strokeStyle="#ffd700";cx.lineWidth=5;
+cx.beginPath();cx.ellipse(px,py,42,78,0,0,6.28);cx.stroke();
+cx.fillStyle="rgba(255,215,0,0.12)";cx.fill();
+cx.fillStyle="#ffd700";cx.font="bold 26px 'Courier New',monospace";cx.textAlign="center";cx.fillText("2027",px,py+8);cx.restore();
+cx.fillStyle="rgba(255,255,255,0.85)";cx.beginPath();
+for(let f of fl){cx.moveTo(f.x,f.y);cx.arc(f.x,f.y,f.r,0,6.28);f.y+=f.s;f.x-=4;if(f.y>cv.height)f.y=-5;if(f.x<0)f.x=cv.width}
+cx.fill();
+if(Math.random()>0.94)boom();
+for(let i=sparks.length-1;i>=0;i--){let p=sparks[i];p.x+=p.vx;p.y+=p.vy;p.vy+=0.1;p.a-=0.016;if(p.a<=0){sparks.splice(i,1);continue}cx.globalAlpha=p.a;cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,2.8,0,6.28);cx.fill()}
+cx.globalAlpha=1;
+let carX=cv.width*0.32+outro.carX;
+if(carX<px+30)drawSideBMWM5(cx,carX,roadY-24,outro.wheelRot,isBoosting);
+else if(Math.random()>0.7)boom();
+cx.save();cx.shadowBlur=25;cx.shadowColor="#ffd700";cx.fillStyle="#ffd700";
+cx.font=`bold ${Math.min(42,Math.floor(cv.width/16))}px 'Courier New',monospace`;
+cx.textAlign="center";cx.fillText("✨ HAPPY NEW YEAR 2027! ✨",cv.width/2,cv.height*0.32);
+if(outro.t>2.5){cx.fillStyle="#00ff88";cx.font="bold 16px 'Courier New',monospace";cx.fillText("[ Нажми «🔄 Начать заново» или кликни по экрану ]",cv.width/2,cv.height*0.41)}
+cx.restore();requestAnimationFrame(loop);return;
+}
 
-        document.getElementById('btn-theme').addEventListener('click', () => {
-            themeIdx = (themeIdx + 1) % themes.length;
-            const t = themes[themeIdx];
-            
-            document.querySelector('.terminal').style.borderColor = t.main;
-            document.querySelector('.terminal').style.boxShadow = "0 0 30px " + t.shadow;
-            document.querySelector('.terminal-body').style.color = t.main;
-            document.querySelector('.command-line span').style.color = t.main;
-            document.getElementById('cursor').style.backgroundColor = t.main;
-            textEl.style.textShadow = "0 0 10px " + t.shadow;
-            
-            document.querySelectorAll('button').forEach(btn => {
-                btn.style.color = t.main;
-                btn.style.borderColor = t.main;
-            });
-            matrixColor = t.main;
-            statusEl.textContent = "Цветовая схема терминала обновлена.";
-        });
+let hy=cv.height*0.23;
+cx.fillStyle="#040814";cx.fillRect(0,0,cv.width,hy);
+cx.fillStyle="#111726";cx.fillRect(0,hy,cv.width,cv.height-hy);
 
-        let audioCtx;
-        function playClickSound() {
-            try {
-                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                if (audioCtx.state === 'suspended') audioCtx.resume();
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.type = 'triangle';
-                osc.frequency.setValueAtTime(600, audioCtx.currentTime);
-                gain.gain.setValueAtTime(0.02, audioCtx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.03);
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-                osc.start();
-                osc.stop(audioCtx.currentTime + 0.03);
-            } catch (e) {}
-        }
+let targetMult=boss.active?(1.05+level*0.08):Math.min(1.5,1.0+score*0.00018);
+speedMult+=(targetMult-speedMult)*0.02;
 
-        const canvas = document.getElementById('matrix-bg');
-        const ctx = canvas.getContext('2d');
-        let matrixColor = "#00ff41";
-        let columns = 0;
-        let drops = [];
-        const fontSize = 14;
+if(!gameOver){
+if(autoDrift){
+driftT+=0.014;let wave=Math.sin(driftT*Math.PI*2);
+carLane=wave*0.64;carAng=wave*1.05;
+if(driftT>=1){autoDrift=false;carAng=0}
+}else{
+let targetAng=0;
+if(keys.left){carLane=Math.max(-0.82,carLane-0.032);targetAng=-0.55}
+if(keys.right){carLane=Math.min(0.82,carLane+0.032);targetAng=0.55}
+carAng+=(targetAng-carAng)*0.16;
+}
+}
+if(!Number.isFinite(carLane))carLane=0;
+if(!Number.isFinite(camShift))camShift=0;
+camShift+=(carLane*140-camShift)*0.1;
 
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-            columns = Math.floor(canvas.width / fontSize);
-            drops = Array(columns).fill(1);
-        }
-        resizeCanvas();
-        window.addEventListener('resize', resizeCanvas);
+let spd=gameOver?0:6.0*speedMult;roadZ=(roadZ+spd)%80;
+let vpX=cv.width/2-camShift*0.75,topHalfW=75,botHalfW=Math.min(580,cv.width*0.56);
 
-        const letters = "01HTMLCSSJS<>/{}[]";
+cx.fillStyle="#cddbef";
+cx.beginPath();cx.moveTo(0,hy);cx.lineTo(vpX-topHalfW,hy);cx.lineTo(vpX-botHalfW,cv.height);cx.lineTo(0,cv.height);cx.fill();
+cx.beginPath();cx.moveTo(cv.width,hy);cx.lineTo(vpX+topHalfW,hy);cx.lineTo(vpX+botHalfW,cv.height);cx.lineTo(cv.width,cv.height);cx.fill();
 
-        function drawMatrix() {
-            ctx.fillStyle = "rgba(5, 5, 5, 0.08)";
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
+cx.strokeStyle=neonCol;cx.lineWidth=3;
+cx.beginPath();cx.moveTo(vpX-topHalfW,hy);cx.lineTo(vpX-botHalfW,cv.height);cx.stroke();
+cx.beginPath();cx.moveTo(vpX+topHalfW,hy);cx.lineTo(vpX+botHalfW,cv.height);cx.stroke();
 
-            ctx.fillStyle = matrixColor;
-            ctx.font = fontSize + "px monospace";
+for(let i=0;i<11;i++){
+let z=((i*80+roadZ)/880),p=Math.pow(z,1.65),y=hy+p*(cv.height-hy),w=3+p*14,h=6+p*42;
+cx.fillStyle=neonCol;cx.globalAlpha=0.25+p*0.75;cx.fillRect(vpX-w/2,y,w,h);cx.globalAlpha=1;
+let roadW=topHalfW+p*(botHalfW-topHalfW);
+[-1,1].forEach(side=>{drawTree(cx,vpX+side*(roadW+35+p*140),y,0.22+p*1.15)});
+}
 
-            for (let i = 0; i < drops.length; i++) {
-                const text = letters.charAt(Math.floor(Math.random() * letters.length));
-                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+if(!gameOver && score>=level*1000 && !boss.active && level<=3){
+let hp=4+level*4;boss={active:true,lane:0,dir:1,shootT:0,hp,maxHp:hp};obs=[];bullets=[];playFx(220,80,0.6);updateHUD();
+}
 
-                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
-                    drops[i] = 0;
-                }
-                drops[i]++;
-            }
-        }
-        setInterval(drawMatrix, 45);
-    </script>
+let carScreenX=cv.width/2+carLane*(botHalfW*0.64)-camShift*0.25,carScreenY=cv.height*0.8;
+
+if(!gameOver && !boss.active){
+obsTimer++;let spawnInterval=Math.max(62,Math.round(105/speedMult));
+if(obsTimer>spawnInterval){
+obsTimer=0;let lane=(Math.floor(Math.random()*3)-1)*0.56,tp=Math.random()<0.65?'oncoming':'heal';
+obs.push({z:0.01,lane,type:tp,passed:false});
+}
+}
+
+for(let i=obs.length-1;i>=0;i--){
+let o=obs[i];if(!gameOver)o.z+=(o.type==='oncoming'?0.0055:0.0045)*speedMult;
+let p=Math.pow(o.z,1.6),oy=hy+p*(cv.height-hy),roadW=topHalfW+p*(botHalfW-topHalfW),ox=vpX+o.lane*roadW,os=0.18+p*1.15;
+if(o.type==='oncoming'){
+drawOncomingCar(cx,ox,oy,os);
+if(!gameOver && !o.passed && o.z>0.76 && o.z<0.87){if(Math.abs(ox-carScreenX)<60){o.passed=true;takeDamage(carScreenX,carScreenY)}}
+else if(!gameOver && !o.passed && o.z>=0.87){o.passed=true;score+=50;updateHUD()}
+}else{
+cx.shadowBlur=18;cx.shadowColor="#00ff88";cx.fillStyle="#00c853";cx.fillRect(ox-24*os,oy-40*os,48*os,40*os);
+cx.fillStyle="#ffd700";cx.fillRect(ox-5*os,oy-40*os,10*os,40*os);cx.fillRect(ox-24*os,oy-24*os,48*os,10*os);cx.shadowBlur=0;
+if(!gameOver && !o.passed && o.z>0.75 && o.z<0.88){if(Math.abs(ox-carScreenX)<66){o.passed=true;healBonus(carScreenX,carScreenY)}}
+}
+if(o.z>1.15)obs.splice(i,1);
+}
+
+if(boss.active){
+if(!gameOver){
+boss.lane+=boss.dir*(0.006+level*0.0025);
+if(boss.lane>0.58)boss.dir=-1;if(boss.lane<-0.58)boss.dir=1;
+}
+let bp=Math.pow(0.28,1.6),by=hy+bp*(cv.height-hy),bRoadW=topHalfW+bp*(botHalfW-topHalfW),bx=vpX+boss.lane*bRoadW;
+drawBoss(cx,bx,by,0.58,boss.hp,boss.maxHp,level);
+if(!gameOver){
+boss.shootT++;let fireRate=Math.max(48,86-level*12);
+if(boss.shootT>fireRate){
+boss.shootT=0;playFx(650,180,0.18,'square');bullets.push({z:0.29,lane:boss.lane,passed:false});
+if(level===3){let secondLane=boss.lane>0?boss.lane-0.55:boss.lane+0.55;bullets.push({z:0.29,lane:secondLane,passed:false})}
+}
+}
+}
+
+for(let i=bullets.length-1;i>=0;i--){
+let b=bullets[i];if(!gameOver)b.z+=(0.0065+level*0.0012);
+let p=Math.pow(b.z,1.6),by=hy+p*(cv.height-hy),roadW=topHalfW+p*(botHalfW-topHalfW),bx=vpX+b.lane*roadW,bs=0.25+p*1.2;
+cx.shadowBlur=18;cx.shadowColor="#ff2a55";cx.fillStyle="#ffea00";cx.beginPath();cx.arc(bx,by-12*bs,10*bs,0,6.28);cx.fill();cx.shadowBlur=0;
+if(!gameOver && !b.passed && b.z>0.77 && b.z<0.87){if(Math.abs(bx-carScreenX)<46){b.passed=true;takeDamage(carScreenX,carScreenY)}}
+else if(!gameOver && !b.passed && b.z>=0.87){
+b.passed=true;
+if(boss.active){
+boss.hp--;
+if(boss.hp<=0){
+boss.active=false;bullets=[];boom();
+if(level<3){level++;score+=300;updateHUD(`БОСС УР.${level-1} ПОВЕРЖЕН! Вперёд к Ур.${level}!`)}
+else{outro.active=true;type("HAPPY NEW YEAR 2027! 🥂");updateHUD();dBtn.textContent="🔄 Начать заново";dBtn.onclick=resetGame}
+}else updateHUD();
+}
+}
+if(b.z>1.12)bullets.splice(i,1);
+}
+
+for(let i=skids.length-1;i>=0;i--){let s=skids[i];s.y+=spd*0.65;s.a-=0.015;if(s.a<=0){skids.splice(i,1);continue}cx.fillStyle=`rgba(5,7,12,${s.a})`;cx.fillRect(s.x,s.y,22,8)}
+if(!gameOver && Math.abs(carAng)>0.22){
+skids.push({x:carScreenX-85,y:carScreenY+35,a:0.75},{x:carScreenX+65,y:carScreenY+35,a:0.75});
+for(let k=0;k<3;k++)smoke.push({x:carScreenX+(Math.random()*160-80),y:carScreenY+32,r:13+Math.random()*15,a:0.55,vx:(Math.random()-.5)*3,vy:-1-Math.random()*1.5});
+}
+cx.fillStyle="rgba(255,255,255,0.85)";cx.beginPath();
+for(let f of fl){cx.moveTo(f.x,f.y);cx.arc(f.x,f.y,f.r,0,6.28);f.y+=f.s;f.x+=f.d-camShift*0.02;if(f.y>cv.height){f.y=-5;f.x=Math.random()*cv.width}}
+cx.fill();
+for(let i=smoke.length-1;i>=0;i--){let m=smoke[i];m.x+=m.vx;m.y+=m.vy;m.r+=0.6;m.a-=0.015;if(m.a<=0){smoke.splice(i,1);continue}cx.fillStyle=`rgba(215,230,245,${m.a})`;cx.beginPath();cx.arc(m.x,m.y,m.r,0,6.28);cx.fill()}
+let sc=Math.min(1.05,Math.max(0.62,cv.width/1020));
+draw3DBMW(cx,carScreenX,carScreenY,carAng,sc,neonCol);
+for(let i=sparks.length-1;i>=0;i--){let p=sparks[i];p.x+=p.vx;p.y+=p.vy;p.vy+=0.1;p.a-=0.018;if(p.a<=0){sparks.splice(i,1);continue}cx.globalAlpha=p.a;cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,2.8,0,6.28);cx.fill()}
+cx.globalAlpha=1;
+if(hitFlash>0){cx.fillStyle=`rgba(255,30,60,${hitFlash*0.03})`;cx.fillRect(0,0,cv.width,cv.height);hitFlash--}
+
+if(gameOver){
+cx.fillStyle="rgba(3,6,15,0.72)";cx.fillRect(0,0,cv.width,cv.height);
+cx.save();cx.shadowBlur=25;cx.shadowColor="#ff2a55";cx.fillStyle="#ff2a55";
+cx.font=`bold ${Math.min(48,Math.floor(cv.width/12))}px 'Courier New',monospace`;
+cx.textAlign="center";cx.fillText("💥 ИГРА ОКОНЧЕНА 💥",cv.width/2,cv.height*0.44);
+cx.shadowColor="#ffd700";cx.fillStyle="#ffd700";cx.font="bold 20px 'Courier New',monospace";
+cx.fillText(`Твой счёт: ${score} | Уровень: ${level}/3`,cv.width/2,cv.height*0.51);
+cx.fillStyle="#00ff88";cx.font="bold 16px 'Courier New',monospace";
+cx.fillText("[ Нажми «🔄 Начать заново», Пробел или кликни по экрану ]",cv.width/2,cv.height*0.58);
+cx.restore();
+}
+requestAnimationFrame(loop);
+})();
+</script>
 </body>
 </html>
-
